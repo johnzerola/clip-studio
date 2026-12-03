@@ -18,7 +18,7 @@ STYLES = ("dynamic", "split", "reaction", "gamecam", "all", "interview", "gta6")
 
 def prepare(request):
     from broll_library import configured_visuals
-    from editorial import Cleanup
+    from editorial import Cleanup, parse_ranges
     from engine import Options, live_source
     from live_scout import ScoutSettings
 
@@ -81,7 +81,6 @@ def prepare(request):
     out = Path(request.get("output") or ROOT / "resultados").resolve()
     if out.exists() and not out.is_dir():
         raise ValueError("A saída precisa ser uma pasta.")
-    from painel import parse_ranges
     manual = parse_ranges(request.get("ranges") or "")
     if mode == "preview" and any(kind != "file" for _, kind, _ in sources):
         raise ValueError("A prévia de inserções usa arquivos de vídeo locais.")

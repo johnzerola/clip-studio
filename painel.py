@@ -13,7 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 from broll_library import library_items
 from painel_visual import open_library, open_styles
 from engine import Options, crop, live_source
-from editorial import Cleanup
+from editorial import Cleanup, parse_ranges, parse_time
 from live_scout import ScoutSettings
 from runtime_profile import PROFILES, configure
 import tema
@@ -31,24 +31,6 @@ EDIT_PRESETS = {
     "Conversa": (True, True, True, True, .9, -36, True),
     "Sem limpeza": (False, False, False, False, .9, -36, False),
 }
-
-
-def parse_time(value):
-    import math
-    components = [float(s) for s in value.split(":")]
-    if not 1 <= len(components) <= 3 or any(not math.isfinite(s) or s < 0 for s in components):
-        raise ValueError("Tempo inválido.")
-    return sum(s * 60**i for i, s in enumerate(reversed(components)))
-
-
-def parse_ranges(value):
-    ranges = []
-    for part in value.split(",") if value.strip() else []:
-        a, b = [parse_time(s.strip()) for s in part.strip().split("-")]
-        if b - a < 1 or (ranges and a < ranges[-1][1]):
-            raise ValueError("Use intervalos de pelo menos 1 s, em ordem e sem sobreposição.")
-        ranges.append((a, b))
-    return tuple(ranges)
 
 
 class Panel:

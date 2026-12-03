@@ -3,8 +3,7 @@ import argparse
 from pathlib import Path
 
 from engine import Options, crop, process
-from editorial import Cleanup
-from painel import parse_ranges
+from editorial import Cleanup, parse_ranges
 
 
 def main():

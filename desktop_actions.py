@@ -115,7 +115,7 @@ def start_job(command, data):
 def edit_ranges(data):
     from tkinter import Tk
     from tkinter.simpledialog import askinteger
-    from painel import parse_ranges, parse_time
+    from editorial import parse_ranges, parse_time
     from trim_preview import open_trim, select_plan
     from jobs_cli import ensure_media_path
 

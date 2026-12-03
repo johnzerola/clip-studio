@@ -10,7 +10,7 @@
 ## Desenvolvimento e testes
 
 ```sh
-python -m unittest discover -s tests -v   # testes em tests/ (alguns exigem tkinter, que acompanha o Python do Windows)
+python -m unittest discover -s tests -v   # testes em tests/; requerem NumPy, não tkinter
 ```
 
 Use a `.venv` criada pelo instalador. Não faça commit de `.env`, cookies, perfis de navegador, `preferencias.local.json`, bancos `*.sqlite3`, `models/`, `work/` ou `resultados/` (já estão no `.gitignore`).

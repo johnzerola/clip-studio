@@ -19,6 +19,17 @@ Você pode ajudar testando links de plataformas, propondo melhorias de edição,
 
 Use amostras que você pode redistribuir, como mídia sintética ou material com licença documentada. Remova cookies, tokens, caminhos pessoais, perfis do navegador e dados identificáveis de logs e capturas.
 
+## Desenvolvimento e testes
+
+Os testes unitários podem ser executados em Linux sem interface gráfica. Para a suíte de testes, instale Python e NumPy (na versão indicada em `requirements.txt`):
+
+```sh
+python -m pip install "numpy>=2.1,<3"
+python -m unittest discover -s tests -v
+```
+
+O painel gráfico continua exigindo tkinter. Os testes unitários não substituem a validação de uma edição ou exportação real no Windows.
+
 ## Trabalhar com Claude, ChatGPT ou outra IA
 
 Indique [AGENTS.md](AGENTS.md), [a arquitetura](docs/ARQUITETURA.md) e a issue ao assistente. [CLAUDE.md](CLAUDE.md) aponta o Claude Code para as mesmas instruções.

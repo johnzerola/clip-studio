@@ -4,6 +4,24 @@ import unicodedata
 from dataclasses import dataclass
 
 
+def parse_time(value):
+    import math
+    components = [float(s) for s in value.split(":")]
+    if not 1 <= len(components) <= 3 or any(not math.isfinite(s) or s < 0 for s in components):
+        raise ValueError("Tempo inválido.")
+    return sum(s * 60**i for i, s in enumerate(reversed(components)))
+
+
+def parse_ranges(value):
+    ranges = []
+    for part in value.split(",") if value.strip() else []:
+        a, b = [parse_time(s.strip()) for s in part.strip().split("-")]
+        if b - a < 1 or (ranges and a < ranges[-1][1]):
+            raise ValueError("Use intervalos de pelo menos 1 s, em ordem e sem sobreposição.")
+        ranges.append((a, b))
+    return tuple(ranges)
+
+
 @dataclass(frozen=True)
 class Cleanup:
     silence: bool = False
